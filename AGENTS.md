@@ -58,9 +58,9 @@
 Follow these before writing code. They are enough to do the work. [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md) has the details and the PR template explanation; if you cannot open it, keep going with the rules below.
 
 1. Read the issue and its comments, then [`conloq/documentation#56`](https://github.com/conloq/documentation/issues/56) (roadmap and durable decisions, old `conloq/mash#66`). Both are required, not optional.
-   If `gh` is missing or not signed in, read the issue and its comments through the public REST API: `curl -s https://api.github.com/repos/conloq/frontend/issues/<N>` and `.../issues/<N>/comments`.
+   If `gh` is missing or not signed in, read the issue and its comments through the public REST API: `curl -s https://api.github.com/repos/conloq/<repo>/issues/<N>` and `.../issues/<N>/comments?per_page=100` (use the issue's own repo; follow the `Link` header until every comment page is read).
 2. Stop and ask before coding if any of these is true:
-    - the issue is not `Ready` in Project #2, or has a `scope:wont-have` label, or says it needs refinement;
+    - the issue is not `Ready` in Project #2, or has a `scope:wont-have` label, or says it needs refinement, or is already marked `DIVERGENT`;
     - the issue conflicts with a decision in `conloq/documentation#56` or with code at `origin/main`. Write `DIVERGENT`, cite both sides, and wait.
       A user asking you to "implement" it is not a decision on the conflict.
 3. Do only what the issue's Contrato, Regras and Critérios ask. Anything else goes to "Fora do escopo" in the PR.
@@ -70,7 +70,7 @@ Follow these before writing code. They are enough to do the work. [EXECUCAO-AGEN
 
 ## Pull requests
 
-- Before `gh pr create` or editing a PR body, read the effective PR template from the base branch: the repository's own `.github/pull_request_template.md` first; only when it does not exist, the organization one in `conloq/.github` (`gh api repos/conloq/.github/contents/.github/pull_request_template.md -q .content | base64 -d`). Never open a PR with a free-form `--body`.
+- Before `gh pr create` or editing a PR body, read the effective PR template from the base branch: the repository's own `.github/pull_request_template.md` first; only when it does not exist, the organization one in `conloq/.github` (`gh api repos/conloq/.github/contents/.github/pull_request_template.md -q .content | base64 -d`). Never open a PR with a free-form `--body`. Only if the template cannot be loaded at all, use the minimum body of step 6 in "Implementing an issue".
 - Keep every section and DoD item verbatim, written in pt-BR. Tick only the items that apply; leave N/A items unticked with a short note. Use `Closes conloq/mash#N` (or `Fixes` for a bug), or "Relacionada a" for a partial delivery.
 - No `Co-Authored-By` and no "Generated with" line in commits or PR bodies. `gh pr edit` fails on this account (Projects classic GraphQL error): edit the body with `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@file`.
 - Full procedure: skill `coordenacao-commit-seguro` (coordination repo).
