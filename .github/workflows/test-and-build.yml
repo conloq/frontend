@@ -1,0 +1,43 @@
+# code-wiki:start
+# Summary: Roda os testes e o build do Next.js em pull requests e pushes na main.
+# Description: Instala limpo com npm ci, roda npm test (node --test) e npm run build (Tailwind + next build).
+# O job "Test and Build" é o check que a proteção da main exige, junto com "Lint and Format".
+# Lint e formatação ficam no super-linter.yml; este arquivo não repete essa parte.
+# code-wiki:end
+name: Test and Build
+
+on:
+  pull_request:
+    branches: [main]
+  push:
+    branches: [main]
+
+permissions:
+  contents: read
+
+concurrency:
+  group: test-build-${{ github.ref }}
+  cancel-in-progress: true
+
+jobs:
+  test-and-build:
+    name: Test and Build
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+          cache: npm
+
+      - name: Instalar dependências (ambiente limpo)
+        run: npm ci
+
+      - name: Testes
+        run: npm test
+
+      - name: Build
+        run: npm run build
