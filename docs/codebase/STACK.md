@@ -30,6 +30,7 @@
 | `prettier` (`^3.9.10`) | FORMAT: JS, CSS, JSON e HTML | `.prettierrc.json` |
 | `husky` + `lint-staged` | FORMAT: Prettier no pre-commit | `.husky/pre-commit` |
 | Super-Linter (`v9.0.0`) | CI: ESLint, Prettier e HTMLHint nos arquivos alterados | `.github/workflows/super-linter.yml` |
+| GitHub Actions (Node 22) | CI: `npm test` e `npm run build` | `.github/workflows/test-and-build.yml` |
 | CodeQL | CI: análise de segurança pelo default setup do GitHub | configuração do repositório |
 | CodeRabbit | REVIEW: revisão automática de PRs, pt-BR | `.coderabbit.yaml` |
 | Dependabot | Atualização semanal de npm e GitHub Actions | `.github/dependabot.yml` |
