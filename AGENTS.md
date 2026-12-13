@@ -61,6 +61,8 @@ Follow these before writing code. They are enough to do the work. [EXECUCAO-AGEN
    If `gh` is missing or not signed in, read the issue and its comments through the public REST API: `curl -s https://api.github.com/repos/conloq/<repo>/issues/<N>` and `.../issues/<N>/comments?per_page=100` (use the issue's own repo; follow the `Link` header until every comment page is read).
 2. Stop and ask before coding if any of these is true:
     - the issue is not `Ready` in Project #2, or has a `scope:wont-have` label, or says it needs refinement, or is already marked `DIVERGENT`;
+    - the issue body has no line `Validada em <sha> (<data>)` (the Team Lead's check stamp). Nobody takes an issue without it, in any status;
+    - code the issue cites changed since that SHA (`git log --oneline <sha>..origin/main -- <cited files>`), or the issue body, criteria or blockers were edited after that date, and an instruction no longer matches. Report the file or section, the commit or edit, and the affected instruction;
     - the issue conflicts with a decision in `conloq/documentation#56` or with code at `origin/main`. Write `DIVERGENT`, cite both sides, and wait.
       A user asking you to "implement" it is not a decision on the conflict.
 3. Do only what the issue's Contrato, Regras and Critérios ask. Anything else goes to "Fora do escopo" in the PR.
@@ -72,9 +74,10 @@ Follow these before writing code. They are enough to do the work. [EXECUCAO-AGEN
 ## Pull requests
 
 - Before `gh pr create` or editing a PR body, read the effective PR template from the base branch: the repository's own `.github/pull_request_template.md` first; only when it does not exist, the organization one in `conloq/.github` (`gh api repos/conloq/.github/contents/.github/pull_request_template.md -q .content | base64 -d`). Never open a PR with a free-form `--body`. Only if the template cannot be loaded at all, use the minimum body of step 7 in "Implementing an issue".
-- Keep every section and DoD item verbatim, written in pt-BR. Tick only the items that apply; leave N/A items unticked with a short note. Use `Closes conloq/mash#N` (or `Fixes` for a bug), or "Relacionada a" for a partial delivery.
+- Branch `<type>/<N>-<short-description>` from `origin/main`. `main` requires the CI checks `Lint and Format` and `Test and Build` and 1 approval from another person, dismissed on a new commit (checked on 12/12/2026); the reviewer follows the lesson 08 verdict map in [FLUXO.md](https://github.com/conloq/.github/blob/main/FLUXO.md), phase C.
+- Keep every section and DoD item verbatim, written in pt-BR. Tick only the items that apply; leave N/A items unticked with a short note. Use `Closes #N` (or `Fixes` for a bug, `Resolves`); an issue in another repo is `Closes conloq/<repo>#N`; "Relacionada a" for a partial delivery.
 - No `Co-Authored-By` and no "Generated with" line in commits or PR bodies. `gh pr edit` fails on this account (Projects classic GraphQL error): edit the body with `gh api -X PATCH repos/<owner>/<repo>/pulls/<n> -F body=@file`.
-- Full procedure: skill `coordenacao-commit-seguro` (coordination repo).
+- Full procedure (Team Lead only, private coordination repo): skill `coordenacao-commit-seguro`. You do not need it: the rules above and [EXECUCAO-AGENTE.md](https://github.com/conloq/.github/blob/main/EXECUCAO-AGENTE.md) are enough.
 
 ## Source of truth
 
