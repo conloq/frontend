@@ -1,12 +1,12 @@
 # code-wiki:start
 # Summary: Define CodeRabbit review language, focus areas, and excluded checks for this frontend.
 # Description: Reviews use Brazilian Portuguese and prioritize browser security, accessibility, and repository guidance.
-# The configuration disables automated tests and formatting actions during review.
+# Finishing touches stay off: the bot comments but never commits. Merging waits for the CodeRabbit check.
 # Generated CSS, lockfiles, and design documentation are omitted from review scope.
 # code-wiki:end
 # yaml-language-server: $schema=https://coderabbit.ai/integrations/schema.v2.json
 language: "pt-BR"
-tone_instructions: "Seja objetivo e técnico. Este repositório só tem telas (Next.js com React, Tailwind CSS e axios chamando a API). Foque em segurança no navegador, acessibilidade e nas regras do AGENTS.md. Não peça testes automatizados."
+tone_instructions: "Seja objetivo e técnico. Só há telas aqui (Next.js com React, Tailwind CSS e axios chamando a API). Foque em segurança no navegador, acessibilidade e nas regras do AGENTS.md. Peça teste só para lógica pura nova ou alterada em src/services/."
 reviews:
   profile: "chill"
   request_changes_workflow: false
@@ -19,6 +19,8 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    # 0 = não pausa a revisão depois de 5 envios no mesmo PR
+    auto_pause_after_reviewed_commits: 0
   # Arquivos gerados ou grandes demais para revisar
   path_filters:
     - "!public/css/style.css"

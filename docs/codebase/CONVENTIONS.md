@@ -19,7 +19,7 @@
 - Pre-commit: o `npm install` instala um hook do husky; no `git commit`, o lint-staged roda `prettier --write` nos arquivos JS, CSS, JSON e HTML do staging.
 - Linter: `npm run lint` (`eslint .`) com `eslint.config.mjs`, que estende `eslint-config-next/core-web-vitals`. `react-hooks/set-state-in-effect` fica desligada porque buscar dados no `useEffect` é o padrão do projeto.
 - CI: o Super-Linter (`.github/workflows/super-linter.yml`) confere ESLint, Prettier e HTMLHint nos arquivos alterados, em PR e no `main`, e nunca faz commit. O ESLint dele usa `.github/linters/eslint.config.mjs`, com regras de React, hooks e acessibilidade (`jsx-a11y`) só com os plugins que vêm no container; para conferir antes do push: `npx eslint -c .github/linters/eslint.config.mjs .`. O CodeQL roda pelo default setup do GitHub. Um segundo workflow (`.github/workflows/test-and-build.yml`, job `Test and Build`) roda `npm ci`, `npm test` e `npm run build` no Node 22, em PR para o `main` e em push no `main`; os dois jobs são checks obrigatórios.
-- Revisão de PR: `.coderabbit.yaml` (pt-BR, perfil `chill`), que usa o `AGENTS.md` como guia e ignora arquivos gerados.
+- Revisão de PR: `.coderabbit.yaml` (pt-BR, perfil `chill`), que usa o `AGENTS.md` como guia e ignora arquivos gerados; o merge também espera o check `CodeRabbit` e todo comentário resolvido. Limite gratuito esgotado não trava: o check passa com aviso, e `@coderabbitai review` pede a revisão depois.
 
 ## 3) Import and Module Conventions
 
