@@ -19,6 +19,8 @@ reviews:
   auto_review:
     enabled: true
     drafts: false
+    # 0 = não pausa a revisão depois de 5 envios no mesmo PR
+    auto_pause_after_reviewed_commits: 0
   # Arquivos gerados ou grandes demais para revisar
   path_filters:
     - "!public/css/style.css"
